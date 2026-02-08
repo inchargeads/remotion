@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartReply Video Preview</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a1a;
+        }
+        .container {
+            position: relative;
+            width: 1200px;
+            height: 675px;
+            background: linear-gradient(135deg, #0F2341 0%, #1A4D7A 50%, #0F2341 100%);
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .social-icons {
+            position: absolute;
+            left: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .icon {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            animation: slideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .icon.delay1 { animation-delay: 0.1s; }
+        .icon.delay2 { animation-delay: 0.2s; }
+        .icon.delay3 { animation-delay: 0.3s; }
+
+        .icon1 { background: #E1306C; top: 0; }
+        .icon2 { background: #000000; top: 120px; }
+        .icon3 { background: #1877F2; top: 240px; }
+        .icon4 { background: #96C12A; top: 360px; }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            right: -20px;
+            background: #FF6B6B;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255,107,107,0.4);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .arrow {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            color: rgba(255,255,255,0.8);
+            animation: fadeIn 0.6s ease-in 0.8s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .chatbot {
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: scale-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s forwards;
+            opacity: 0;
+        }
+
+        @keyframes scale-in {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) scale(1);
+            }
+        }
+
+        .chatbot-icon {
+            width: 160px;
+            height: 160px;
+            border-radius: 30px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+
+        .chatbot-label {
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .bottom-text {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in 1.8s forwards;
+            opacity: 0;
+        }
+
+        .headline {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subheading {
+            font-size: 18px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .timer {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="video">
+        <div class="timer"><span id="time">0:00</span> / 0:10</div>
+
+        <!-- Social Icons -->
+        <div class="social-icons">
+            <div class="icon icon1" style="top: 0;">
+                📷
+                <div class="badge">143</div>
+            </div>
+            <div class="icon icon2 delay1" style="top: 120px;">
+                🎵
+                <div class="badge">72</div>
+            </div>
+            <div class="icon icon3 delay2" style="top: 240px;">
+                f
+                <div class="badge">34</div>
+            </div>
+            <div class="icon icon4 delay3" style="top: 360px;">
+                🛍
+                <div class="badge">21</div>
+            </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="arrow">→</div>
+
+        <!-- Chatbot -->
+        <div class="chatbot">
+            <div class="chatbot-icon">💬</div>
+            <div class="chatbot-label">Auto AI Replies</div>
+        </div>
+
+        <!-- Bottom Text -->
+        <div class="bottom-text">
+            <div class="headline">Turn Comments Into Customers</div>
+            <div class="subheading">Instant AI replies • Auto comment moderation • All in one tab</div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button onclick="togglePlay()">▶ Play</button>
+            <button onclick="resetAnimation()">↻ Reset</button>
+        </div>
+    </div>
+
+    <script>
+        let isPlaying = false;
+        let startTime = 0;
+        let pausedTime = 0;
+
+        function updateTimer() {
+            const elapsed = (Date.now() - startTime + pausedTime) / 1000;
+            const totalTime = 10;
+
+            if (elapsed >= totalTime) {
+                isPlaying = false;
+                document.querySelector('button').textContent = '▶ Play';
+                return;
+            }
+
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = Math.floor(elapsed % 60);
+            document.getElementById('time').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+            if (isPlaying) {
+                requestAnimationFrame(updateTimer);
+            }
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            const btn = document.querySelector('button');
+
+            if (isPlaying) {
+                startTime = Date.now();
+                btn.textContent = '⏸ Pause';
+                requestAnimationFrame(updateTimer);
+            } else {
+                pausedTime += Date.now() - startTime;
+                btn.textContent = '▶ Play';
+            }
+        }
+
+        function resetAnimation() {
+            isPlaying = false;
+            pausedTime = 0;
+            document.getElementById('time').textContent = '0:00';
+            document.querySelector('button').textContent = '▶ Play';
+
+            // Reset animations
+            const video = document.getElementById('video');
+            void video.offsetWidth;
+            video.style.animation = 'none';
+            setTimeout(() => {
+                video.style.animation = '';
+            }, 10);
+        }
+    </script>
+</body>
+</html>
